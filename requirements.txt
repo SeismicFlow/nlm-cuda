@@ -1,0 +1,8 @@
+numpy>=1.24
+
+# CuPy is tied to your installed CUDA Toolkit version.
+# Check yours with: nvidia-smi   (see "CUDA Version" top right)
+# Uncomment exactly ONE of the two lines below — do not install both.
+
+cupy-cuda12x
+# cupy-cuda13x
