@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nlm_cuda"
+version = "1.2.1"
+description = "Bitwise-exact GPU (CuPy) drop-in replacement for skimage.restoration.denoise_nl_means"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["numpy"]
+license = "MIT"
+license-files = ["LICENSE"]
+
+[project.optional-dependencies]
+# CuPy wheel plus the only CUDA components nlm_cuda needs at run time (NVRTC and the
+# CUDA runtime), all from PyPI, so no CUDA Toolkit installation is required.
+# Verified in a clean venv on Windows 10 / GTX 1080 Ti (experiments/logs/e5_install_minimal.log);
+# the larger "cupy-cuda12x[ctk]" route was verified too (e5_install.log).
+cuda12 = ["cupy-cuda12x", "nvidia-cuda-nvrtc-cu12", "nvidia-cuda-runtime-cu12"]
+# cuda13: not tested
+cuda13 = ["cupy-cuda13x[ctk]"]
+test = ["scikit-image==0.26.0"]
+
+[tool.setuptools]
+py-modules = ["nlm_cuda"]
